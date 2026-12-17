@@ -50,9 +50,8 @@
   ],
   "devDependencies": {
     "@types/js-beautify": "^1.14.3",
-    "@types/markdown-it": "latest",
     "js-beautify": "^1.15.1",
-    "markdown-it": "latest",
+    "markdown-it": "^15.0.3",
     "typescript": "^5.0.3",
     "vite": "^5.1.6",
     "vite-plugin-dts": "^4.2.2",

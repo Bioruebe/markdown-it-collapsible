@@ -17,7 +17,7 @@ type TestCase = {
 
 const ROOT_SUITE_NAME = "root";
 
-const md = MarkdownIt({ breaks: true }).use(plugin);
+const md = new MarkdownIt({ breaks: true }).use(plugin);
 const suites = createTestDefinitions();
 
 for (const suite in suites) {
