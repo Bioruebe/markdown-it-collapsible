@@ -45,6 +45,7 @@
     "docs",
     "!**/*.spec.*",
     "!test",
+    "!**/*.tsbuildinfo",
     "LICENSE",
     "README.md"
   ],
