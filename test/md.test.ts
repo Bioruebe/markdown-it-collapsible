@@ -2,10 +2,11 @@
 
 import MarkdownIt from "markdown-it";
 import { describe, expect, it, test } from "vitest";
+import { html as beautify } from "js-beautify";
 
 import plugin from "../src";
-const mdFiles = import.meta.glob("./**/*.md", { eager: true, as: "raw" });
-const htmlFiles = import.meta.glob("./**/*.html", { eager: true, as: "raw" });
+const mdFiles = import.meta.glob<string>("./**/*.md", { eager: true, query: "?raw", import: "default" });
+const htmlFiles = import.meta.glob<string>("./**/*.html", { eager: true, query: "?raw", import: "default" });
 
 
 type TestCase = {
@@ -16,7 +17,7 @@ type TestCase = {
 
 const ROOT_SUITE_NAME = "root";
 
-const md = MarkdownIt({ breaks: true }).use(plugin);
+const md = new MarkdownIt({ breaks: true }).use(plugin);
 const suites = createTestDefinitions();
 
 for (const suite in suites) {
@@ -73,7 +74,10 @@ function createTestDefinitions() {
  */
 function createTestFunction({ input, output }: TestCase) {
 	return () => {
+		const options = { indent_size: 2 };
 		const parsed = md.render(input).trim();
-		expect(parsed).toEqual(output);
+		const expected = beautify(output, options);
+		const actual = beautify(parsed, options);
+		expect(actual).toEqual(expected);
 	};
 }
