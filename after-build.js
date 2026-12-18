@@ -10,7 +10,7 @@ function fixCjsExport() {
 
 	// Make sure the CommonJS build can be imported without using .default: export the plugin itself
 	// and attach the named exports to it. This has to run at the end of the module, after all named
-	// exports have been assigned. tsc -b skips unchanged outputs, so the line may already be there.
+	// exports have been assigned. Running the script twice must not add the line again.
 	const exportLine = "module.exports = Object.assign(exports.default, exports);";
 	if (cjsContent.includes(exportLine)) return;
 
