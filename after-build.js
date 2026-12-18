@@ -6,13 +6,15 @@ createPackageJsonFiles();
 
 
 function fixCjsExport() {
-	let cjsContent = fs.readFileSync("./dist/cjs/index.js", "utf8");
+	const cjsContent = fs.readFileSync("./dist/cjs/index.js", "utf8");
 
-	// Make sure the CommonJS build can be imported without using .default
-	cjsContent = cjsContent.replace("exports.default = ", "module.exports = ");
-	cjsContent = cjsContent.replace('Object.defineProperty(exports, "__esModule", { value: true });', "");
+	// Make sure the CommonJS build can be imported without using .default: export the plugin itself
+	// and attach the named exports to it. This has to run at the end of the module, after all named
+	// exports have been assigned. Running the script twice must not add the line again.
+	const exportLine = "module.exports = Object.assign(exports.default, exports);";
+	if (cjsContent.includes(exportLine)) return;
 
-	fs.writeFileSync("./dist/cjs/index.js", cjsContent);
+	fs.writeFileSync("./dist/cjs/index.js", `${cjsContent.trimEnd()}\n${exportLine}\n`);
 }
 
 function createPackageJsonFiles() {
