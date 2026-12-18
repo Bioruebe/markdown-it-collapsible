@@ -27,7 +27,7 @@ const md = new MarkdownIt().use(MarkdownItCollapsible, options);
 // CommonJS
 const MarkdownIt = require("markdown-it");
 const MarkdownItCollapsible = require("markdown-it-collapsible");
-const md = MarkdownIt().use(MarkdownItCollapsible, options);
+const md = new MarkdownIt().use(MarkdownItCollapsible, options);
 ```
 
 ### Syntax
